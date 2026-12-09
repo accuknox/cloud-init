@@ -318,11 +318,11 @@ Resources:
         ResourceNameSuffix: !Select [0, !Split ["-", !Select [2, !Split ["/", !Ref "AWS::StackId"]]]]
         ApiStageName: prod
         EnableJwtAuthorizer: "true"
-        EnforcementLambdaS3Bucket: cloud-security-cnapp
+        EnforcementLambdaS3Bucket: !Sub cloud-security-cnapp-${AWS::Region}
         EnforcementLambdaS3Key: aws/organisation/aws-scp-support/prod-1d53230/enforcement-lambda.zip
-        AuthorizerLambdaS3Bucket: cloud-security-cnapp
+        AuthorizerLambdaS3Bucket: !Sub cloud-security-cnapp-${AWS::Region}
         AuthorizerLambdaS3Key: aws/organisation/aws-scp-support/prod-1d53230/authorizer-lambda.zip
-        ScpDetectorLambdaS3Bucket: cloud-security-cnapp
+        ScpDetectorLambdaS3Bucket: !Sub cloud-security-cnapp-${AWS::Region}
         ScpDetectorLambdaS3Key: aws/organisation/aws-scp-support/prod-1d53230/scp-s3-detector-lambda.zip
         ScpAlertsWebhookUrl: https://cwpp.prod.accuknox.com/aws/alerts
         ScpAlertsTenantId: !Ref ScpAlertsTenantId
